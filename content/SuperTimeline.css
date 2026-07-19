@@ -1,0 +1,32 @@
+﻿body { background-color: #000; font: 14px Helvetica, Arial; color: #fff; }
+#my-timeline, #source { margin-top: 15px; }
+#criteria, #my-timeline, #source { margin-bottom: 15px; }
+
+.timeline-band-layer-inner { font-size: 10px; }
+.timeline-event-bubble-title, .timeline-event-bubble-body { color: black; }
+.timeline-event-bubble-time { padding-top: 5px; color: #ccccc; font-size: 9px; }
+.timeline-event-bubble { width: "500px" }
+.timeline-band-layer-inner div img { height: 16px; width: 16px; }
+
+*.unselectable {
+    -moz-user-select: -moz-none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+
+    /*
+        Introduced in IE 10.
+        See http://ie.microsoft.com/testdrive/HTML5/msUserSelect/
+    */
+    -ms-user-select: none;
+    user-select: none;
+}
+ul.handleList 
+{
+    list-style-type: none;
+}
+ul.handleList li 
+{
+    display: inline;
+    margin-right: 15px;
+    cursor: pointer !important;
+}

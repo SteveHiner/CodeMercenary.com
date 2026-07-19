@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!--><html lang="en"> <!--<![endif]-->
+<head>
+
+	<meta charset="utf-8">
+<!--	[[1]]	# App title #		-->	
+	<title>Kabosh! - CodeMercenary</title>
+	<meta name="description" content="Kabosh!">
+	<meta name="author" content="Steve Hiner via Nick Harewood: www.space-scape.com/wp7appsite/">
+	<!--[if lt IE 9]>
+		<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+	<![endif]-->
+
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">	
+	
+	<link rel="stylesheet" href="stylesheets/base.min.css">
+	<link rel="stylesheet" href="stylesheets/skeleton.css">
+	<link rel="stylesheet" href="stylesheets/layout.css">
+
+	<style type="text/css">
+
+/* 	[[3]] #Windows Phone App Website Branding Styles */
+
+	/* Text and Background colour */
+	body {
+		color: #000;
+		background-color:#BDBDBD;
+	}
+	
+	/* Header Colours */
+	h1, h2, h3, h4, h5, h6 {color: #333;}
+	
+	/* Link colour */
+	a, a:visited { color: #666;}
+
+	/* Logo */
+	#header #logo h1 {
+		width: 175px;
+		height: 110px;
+		background: transparent url(images/branding/CM_logo.png) no-repeat;
+	}
+
+	/* Strapline colour */
+	#header #strapline p {color: #000;}
+
+	/* App Feature List - define custom feature icons here -  */
+	ul.featurelist li.BulletImage { background-image: url(images/listcircle.png);}
+
+	/* User Review Quote */
+	blockquote.user_quote p {color: #666;}
+
+	img.screenshot { height: 400px; width: 240px; }
+
+	</style>
+
+	<link rel="shortcut icon" href="images/branding/favicon.ico">
+
+</head>
+<body>
+
+	<div id="maincontainer" class="container">
+	
+		<div class="sixteen columns" id="header">
+		
+			<div id="logo" class="four columns alpha">
+<!--	[[4]]	# App title #		-->	
+				<h1>Kabosh!</h1>
+			</div>
+			
+			<div id="strapline" class="six columns omega offset-by-six">
+<!--	[[5]]	# App strapline #		-->	
+				<p>A free, hot-seat style dice game for one to four players.</p>
+			</div>
+		</div>
+		<br class="clear"/>
+		<div class="sixteen columns" id="contentcontainer">
+		
+			<div class="four columns alpha">
+				<h2>Latest</h2>
+<!--	# Twitter Feed  #		-->	
+				<div class="tweet"></div> 
+<!--	[[6]]	# Twitter Follow Button : Enter your twitter link below #		-->	
+				<a href="https://twitter.com/stevehiner" class="twitter-follow-button" data-show-count="false">Follow SteveHiner</a>
+			</div>
+				
+			<div id="phonescreens" class="six columns">
+				<div id="slider">
+<!--	[[7]]	# App Screenshots - Replace items in this list with your own 240x400px Images #		-->	
+					<ul>				
+						<li><img src="images/screenshots/StartScreen.jpg" alt="App Screenshot" class="screenshot" /></li>
+						<li><img src="images/screenshots/KaboshStart.png" alt="App Screenshot" class="screenshot" /></li>
+						<li><img src="images/screenshots/KaboshSettings.png" alt="App Screenshot" class="screenshot" /></li>
+						<li><img src="images/screenshots/KaboshPlay1.png" alt="App Screenshot" class="screenshot" /></li>
+						<li><img src="images/screenshots/KaboshPlay2.png" alt="App Screenshot" class="screenshot" /></li>
+						<li><img src="images/screenshots/KaboshPlay3.png" alt="App Screenshot" class="screenshot" /></li>
+						<li><img src="images/screenshots/KaboshPlay4.png" alt="App Screenshot" class="screenshot" /></li>
+						<li><img src="images/screenshots/KaboshHelp.png" alt="App Screenshot" class="screenshot" /></li>
+						<li><img src="images/screenshots/KaboshScoring.png" alt="App Screenshot" class="screenshot" /></li>
+						<li><img src="images/screenshots/KaboshExample.png" alt="App Screenshot" class="screenshot" /></li>
+					</ul>
+				</div>
+<!--	[[8]]	# App Marketplace Link - Find your app on the marketplace and insert the URL below#		-->	
+				<p class="downloadlink"><a href="http://windowsphone.com/s?appid=0cf85aa4-489a-e011-986b-78e7d1fa76f8">Download for Windows Phone</a></p>
+			</div>
+			
+			<div id="features" class="six columns omega">
+				<h2>Features</h2>
+<!--	[[9]]	# App Feature List #		-->	
+				<ul class="featurelist">				
+					<li class="BulletImage">Simple to learn but with some strategy to keep it interesting</li>
+					<li class="BulletImage">Roll dice by phone-shake or button push</li>
+					<li class="BulletImage">Players can drop out of the game and everyone else keeps playing</li>
+					<li class="BulletImage">Different difficulty levels but customizable to your tastes</li>
+					<li class="BulletImage">Includes kids mode - my 7 year old twins play this one</li>
+				</ul>
+<!--	[[10]]	# User Reviews & Quotes #		-->	
+				<blockquote class="user_quote">
+					<p>Daddy can I play your game?</p>
+					<cite>My kids</cite>
+				</blockquote>
+			</div>
+		
+		</div>
+
+	</div>
+
+<!--	# Footer #		-->	
+	<div class="container" id="footer">
+		<p>My <a href="http://stevehiner.talksabout.net/">blog</a></p>
+	</div>
+
+	<!-- Load all the JS -->
+	<script type="text/javascript" src="javascripts/jsLoader.js"></script>
+	<script src="//platform.twitter.com/widgets.js" type="text/javascript"></script>
+	<script type="text/javascript">
+
+	//	[[2]]	# Twitter Feed Options - see http://tweet.seaofclouds.com/ for details # 
+		jQuery(function($){
+			$(".tweet").tweet({
+				username: "stevehiner",
+				join_text: "auto",
+				count: 3,
+				auto_join_text_default: "We said:",
+				auto_join_text_ed: "We",
+				auto_join_text_ing: "We were",
+				auto_join_text_reply: "",
+				auto_join_text_url: "",
+				loading_text: "loading tweets..."
+			});
+		});
+		
+	</script> 	
+
+	<script type="text/javascript">
+//	[[11]]	# UserVoice Widget code location
+	  var uvOptions = {};
+	  //(function() {
+	  //  var uv = document.createElement('script'); uv.type = 'text/javascript'; uv.async = true;
+	  //  uv.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'widget.uservoice.com/qvvKZGQcHFJyzqfZNPnKA.js';
+	  //  var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(uv, s);
+	  //})();
+
+//	[[12]]	# Screenshot Slider options #		
+		$(document).ready(function(){	
+			$("#slider").easySlider({
+				auto: true, 
+				continuous: true,
+				pause: 5000,
+				controlsShow: false
+			});
+		});	
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Vision Quest</title>
+    <meta name="HandheldFriendly" content="true" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+	
+    <link href="/Style/normalize.css" rel="stylesheet" type="text/css" />
+    <link href="/Style/Site.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <header>
+        <h1>Vision Quest installation instructions</h1>
+    </header>
+    <section>
+        <h2>Downloads</h2>
+        <hr />
+		<ul>
+		  <li><a href="Vision_Quest_Server_Update.exe">Server Installer (without SQL Server)</a>
+              <ul>
+                  <li>Main database server component</li>
+                  <li>Includes Server Builder app for creating a new Vision Quest database</li>
+                  <li>Includes Database Utilities app for manual backup/restore for database</li>
+                  <li>Install on one computer that will act as the database server</li>
+                  <li>The system should always be accessible to other computers when they want to run Vision Quest</li>
+                  <li>Does not need to be real server hardware, can be run on a decent desktop</li>
+                  <li>Can be installed on server grade hardware for best performance</li>
+                  <li>Should be on a system that is backed up regularly, including the database</li>
+              </ul>
+          </li>
+		  <li><a href="Vision_Quest_Server_Install_32-bit.exe">Full Server Installer 32-bit</a>
+            <ul>
+                  <li>Same as Server Installer but will also install SQL Server 2005 Express for 32-bit systems</li>
+              </ul>
+        </li>
+		  <li><a href="Vision_Quest_Server_Install_64-bit.exe">Full Server Installer 64-bit</a>
+              <ul>
+                  <li>Same as Server Installer but will also install SQL Server 2005 Express for 64-bit systems</li>
+              </ul>
+            </li>
+		  <li><a href="Vision_Quest_Client_Install.exe">Client Installer</a>
+              <ul>
+                  <li>This is the main user interface</li>
+                  <li>Install on each computer that needs to schedule appointments</li>
+                  <li>Includes Database Utilities app to set up connection to database</li>
+              </ul>
+          </li>
+		  <li><a href="SQL_Backups.zip">SQL Backup Helpers</a>
+              <ul>
+                  <li>Some scripts and such that I use to schedule backups of my database</li>
+                  <li>No installer but they might come in handy for you to get regular backups going</li>
+              </ul>
+          </li>
+		</ul>
+    </section>
+    <section>
+        <h2>Installation</h2>
+        <hr />
+        <h3>Server Installers</h3>
+        <p>
+            <ul>
+                <li>Install appropriate server installation above</li>li>
+                <li>Run Server Builder and follow the numbers</li>
+                <li>1) List Servers - to find the SQL Servers on the local machine with the option to search the network
+                    <ul>
+                        <li>Select the desired server (reboot may be required before it appears if this is a new SQL Server installation)</li>
+                        <li>For initial installation the database list will be empty</li>
+                        <li>2) If updating an existing database then select it from the list</li>
+                    </ul>
+                </li>   
+                <li>3) New Database - to create a new backend database for Vision Quest</li>
+                <li>4) Validate Database - to verify database was created correctly</li>
+                <li>5) Build Database - to create all the needed tables in the database</li>
+                <li>6) Upgrade Database - only needed if a future update requires database modifications</li>
+            </ul>
+        </p>
+        <hr />
+        <h3>Client Installer</h3>
+        <p>
+            <ul>
+                <li>Install client on desktop machines</li>
+                <li>Run Database Utilities that were installed by the client installer</li>
+                <li>Connection Setup - to configure Vision Question with a database connection</li>
+                <li>List Servers - to find SQL Servers on the local machine or on the network</li>
+                <li>List Databases - to show the databases installed on the SQL Server</li>
+                <li>Select Database - to store the connection for the currently selected database to be used by Vision Quest</li>
+                <li>Run Vision Quest</li>
+            </ul>
+        </p>
+        <hr />
+        <h3>SQL Backup</h3>
+        <p>
+            <ul>
+                <li>MaintenanceSolution.sql - Stored Procedures to make databaes maintenance easier. From <a href="https://ola.hallengren.com/">here</a>.</li>
+                <li>BackupDBs*.sql - Called by the backup batch file to start the different types of backups
+                    <ul>
+                        <li>You need to edit these to set up the path to store the backups</li>
+                    </ul>
+                </li>
+                <li>BackupDatabases.bat - Simple batch file that can be run using the Windows Scheduled Tasks to create a database backup
+                    <ul>
+                        <li>You probably need to update this with a proper path to the SQLCMD.exe file</li>
+                        <li>You also likely need to update this with proper database connection information</li>
+                        <li>Currently creates a full backup every time it is called. Can be changed to create differential backups but the Vision Quest database is likely to be small enough that full backups will be fast.</li>
+                        <li>Some backup software interferes with differential backups so I defaulted it to full backups only.</li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+    </section>
+    <footer>
+        <hr />
+        Copyright &copy; 2015 Steve Hiner
+    </footer>
+</body>
+</html>

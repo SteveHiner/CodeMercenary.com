@@ -1,0 +1,75 @@
+﻿<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
+        <title>Super Hero Movie Timeline</title>
+        <script src="http://ajax.googleapis.com/ajax/libs/jquery/1/jquery.js" type="text/javascript"></script>  
+        <link href="http://ajax.googleapis.com/ajax/libs/jqueryui/1/themes/base/jquery-ui.css" rel="stylesheet" type="text/css" />
+        <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>  
+        <script src="http://simile.mit.edu/timeline/api/timeline-api.js" type="text/javascript"></script>      
+        <script src="Scripts/knockout-2.3.0.debug.js" type="text/javascript"></script>
+        <link href="content/toastr.css" rel="stylesheet" type="text/css" />
+        <script src="Scripts/toastr.js" type="text/javascript"></script>
+        <link href="content/SuperTimeline.css" rel="stylesheet" type="text/css" />
+        <script src="Scripts/themoviedb.js" type="text/javascript"></script>
+        <script src="Scripts/SuperTimeline.js" type="text/javascript"></script>
+        <script type="text/javascript">
+            //http://www.elijahmanor.com/2009/11/visualize-your-twitter-timeline-with.html
+            $(function () {
+                $("#my-timeline").hide();
+                $('#userName').button();
+                $('#getSuperTimeline').button();
+                $('#getSuperTimeline').click(function () {
+                    SuperTime.getSuperTimeline('my-timeline');
+                });
+
+                $("#timelinecontrols").hide();
+                $('#timelinestart').button({
+                    icons: { primary: 'ui-icon-arrowthickstop-1-w' }
+                });
+                $('#timelineleft').button({
+                    icons: { primary: 'ui-icon-arrowthick-1-w' }
+                });
+                $('#timelineend').button({
+                    icons: { secondary: 'ui-icon-arrowthickstop-1-e' }
+                });
+                $('#timelineright').button({
+                    icons: { secondary: 'ui-icon-arrowthick-1-e' }
+                });
+                $('#timelinestart').click(function (e) {
+                    SuperTime.scrollStart(false);
+                });
+                $('#timelineleft').click(function (e) {
+                    SuperTime.scrollLeft(false);
+                });
+                $('#timelineright').click(function (e) {
+                    SuperTime.scrollRight(false);
+                });
+                $('#timelineend').click(function (e) {
+                    SuperTime.scrollEnd(false);
+                });
+                $("#divTwitter").dialog({
+                    autoOpen: false,
+                    modal: true,
+                    height: 500,
+                    width: 500
+                });
+
+            });   
+        </script>
+   </head>
+   <body>
+      <h3>Visualize Super Hero Movie Timeline</h3>
+       <button id="getSuperTimeline">Get Supers</button>
+      <div id="my-timeline" style="height: 750px;"></div>
+        <div id="timelinecontrols" style="clear: both;">
+            <span style="float: left;"><a href="#" id="timelinestart">Start</a></span>
+            <span style="float: left;"><a href="#" id="timelineleft">Left</a></span>
+            <span style="float: right;"><a href="#" id="timelineend">End</a></span>
+            <span style="float: right;"><a href="#" id="timelineright">Right</a></span>
+        </div><br />
+        <div id="divGenre" title="Genres" data-bind="foreach: genres">
+            <label for="name">Name: </label><label id="name" data-bind="text: name"></label>&nbsp;(<label id="genre" data-bind="text: id"></label>)<br />
+        </div>
+   </body>
+</html>

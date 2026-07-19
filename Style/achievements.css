@@ -1,0 +1,49 @@
+.ch9Achievements p {
+    margin: 0px;
+}
+ 
+.ch9Achievements ul,
+.ch9Achievements .ch9AchievementNone {
+    list-style: none outside none;
+    margin: 0px 5px;
+    padding: 0px;
+}
+ 
+.ch9Achievements li {
+    clear: both;
+    margin-bottom: 15px;
+    overflow: hidden;
+    zoom: 1;
+}
+ 
+.ch9Achievements .ch9smallIcon img {
+    float: left;
+    max-width: 40px;
+}
+ 
+.ch9Achievements .ch9smallIcon p {
+    padding-left: 45px;
+}
+ 
+.ch9Achievements .ch9largeIcon img {
+    float: left;
+    max-width: 100px;
+}
+ 
+.ch9Achievements .ch9largeIcon p {
+    padding-left: 105px;
+}
+ 
+.ch9Achievements .ch9UserAchievementsHeading {
+    font-weight: bold;
+    margin-bottom: 5px;
+    margin-top: 15px;
+}
+ 
+.ch9Achievements .ch9AchievementTitle {
+    font-weight: bold;
+}
+ 
+.ch9Achievements .ch9AchievementDateEarned span {
+    white-space: nowrap;
+}

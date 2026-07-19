@@ -1,0 +1,87 @@
+﻿<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
+        <title>Visualize your Twitter Timeline with jQuery and SIMILE</title>
+        <script src="http://ajax.googleapis.com/ajax/libs/jquery/1/jquery.js" type="text/javascript"></script>  
+        <link href="http://ajax.googleapis.com/ajax/libs/jqueryui/1/themes/base/jquery-ui.css" rel="stylesheet" type="text/css" />
+        <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>  
+        <script src="http://simile.mit.edu/timeline/api/timeline-api.js" type="text/javascript"></script>      
+        <script src="Scripts/knockout-2.1.0.debug.js" type="text/javascript"></script>
+        <link href="content/toastr.css" rel="stylesheet" type="text/css" />
+        <script src="Scripts/toastr.js" type="text/javascript"></script>
+        <link href="content/TwitterTimeline.css" rel="stylesheet" type="text/css" />
+        <script src="Scripts/TwitterTimeline.js" type="text/javascript"></script>
+        <script type="text/javascript">
+            //http://www.elijahmanor.com/2009/11/visualize-your-twitter-timeline-with.html
+            $(function () {
+                $("#my-timeline").hide();
+                $('#userName').button();
+                $('#getTwitterTimeline').button();
+                $('#getTwitterTimeline').click(function () {
+                    TwitTime.getTwitterTimeline('my-timeline', $('#userName').val());
+                });
+
+                $("#timelinecontrols").hide();
+                $('#timelinestart').button({
+                    icons: { primary: 'ui-icon-arrowthickstop-1-w' }
+                });
+                $('#timelineleft').button({
+                    icons: { primary: 'ui-icon-arrowthick-1-w' }
+                });
+                $('#timelineend').button({
+                    icons: { secondary: 'ui-icon-arrowthickstop-1-e' }
+                });
+                $('#timelineright').button({
+                    icons: { secondary: 'ui-icon-arrowthick-1-e' }
+                });
+                $('#timelinestart').click(function (e) {
+                    TwitTime.scrollStart(false);
+                });
+                $('#timelineleft').click(function (e) {
+                    TwitTime.scrollLeft(false);
+                });
+                $('#timelineright').click(function (e) {
+                    TwitTime.scrollRight(false);
+                });
+                $('#timelineend').click(function (e) {
+                    TwitTime.scrollEnd(false);
+                });
+                $("#divTwitter").dialog({
+                    autoOpen: false,
+                    modal: true,
+                    height: 500,
+                    width: 500
+                });
+
+            });   
+        </script>
+   </head>
+   <body>
+      <h3>Visualize your Twitter Timeline with jQuery and SIMILE with a sprinkling of toastr and knockoutjs</h3>
+      <div id="criteria">
+         <span>Twitter Username: </span>
+         <input id="userName" type="text" value="shanselman" /> 
+         <button id="getTwitterTimeline">Load Tweets</button>
+         <ul id="handleList" data-bind="foreach: handles" class="handleList">
+            <li data-bind="click: $root.selectItem" onmouseup="javascript: $('#divTwitter').dialog('open');"><img data-bind="attr:{src: img}" /> <label  data-bind="text: name + '&nbsp;(@' + handle + ')'"></label></li>
+         </ul>
+      </div>
+      <div id="my-timeline" style="height: 400px;"></div>
+        <div id="timelinecontrols" style="clear: both;">
+            <span style="float: left;"><a href="#" id="timelinestart">Start</a></span>
+            <span style="float: left;"><a href="#" id="timelineleft">Left</a></span>
+            <span style="float: right;"><a href="#" id="timelineend">End</a></span>
+            <span style="float: right;"><a href="#" id="timelineright">Right</a></span>
+        </div>
+        <div id="divTwitter" title="Twitter Profile" data-bind="with: currentUser()">
+            <img id="userImage" data-bind="attr:{src: profile_image_url}" />
+            <label for="userHandle">@</label><label id="userHandle" data-bind="text: screen_name"></label><br />
+            <label for="myName">Name: </label><label id="myName" data-bind="text: name"></label><br />
+            <label for="userDesc">Description: </label><label id="userDesc" data-bind="text: description"></label><br />
+            <label for="userFollowers">Followers: </label><label id="userFollowers" data-bind="text: followers_count"></label><br />
+            <label for="userFollowing">Following: </label><label id="userFollowing" data-bind="text: friends_count"></label><br />
+            <label for="userCreated">Joined: </label><label id="userCreated" data-bind="text: created_at"></label><br />
+        </div>
+   </body>
+</html>
