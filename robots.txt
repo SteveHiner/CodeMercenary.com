@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /oldprojects/
+
+Content-Signal: ai-train=no, search=yes, ai-input=no
